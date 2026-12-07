@@ -5,11 +5,24 @@
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
     iframe { width: 100%; height: 100%; border: none; }
-    video { position: fixed; bottom: 0; right: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
   </style>
 </head>
 <body>
   <iframe src="https://wiserbi.mhtec.com.br/p/pXGjjn" allowfullscreen></iframe>
-  <video src="loop.mp4" autoplay muted loop playsinline></video>
+  <script>
+    let wakeLock = null;
+    async function manterTelaLigada() {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (err) {}
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') manterTelaLigada();
+    });
+    document.addEventListener('click', manterTelaLigada);
+    manterTelaLigada();
+  </script>
 </body>
 </html>
